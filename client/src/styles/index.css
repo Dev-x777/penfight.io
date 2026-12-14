@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Warm Daylight Stationery Tokens */
+    --bg-paper: #f4efe4;
+    --bg-header: rgba(252, 251, 247, 0.94);
+    --bg-card: #fcfbf7;
+    --bg-inset: #eae3d3;
+    --bg-hover: #f2ece0;
+    --border-card: #d6ccb7;
+    --border-lip: #cdc1aa;
+    --dot-color: rgba(27, 26, 23, 0.085);
+
+    --text-ink: #1b1a17;
+    --text-muted: #5e5b52;
+    --text-subtle: #827d71;
+
+    /* Artisanal Brand Colors: Vermilion Seal + Prussian Indigo + Burnished Brass + Pine */
+    --brand-primary: #c83e2b;
+    --brand-primary-hover: #d94935;
+    --brand-primary-lip: #8f281a;
+
+    --brand-indigo: #23395b;
+    --brand-indigo-soft: rgba(35, 57, 91, 0.11);
+
+    --brand-brass: #b67b14;
+    --brand-brass-hover: #ca8918;
+    --brand-brass-lip: #82550a;
+
+    --brand-pine: #1f6e52;
+    --brand-pine-soft: rgba(31, 110, 82, 0.13);
+    --brand-danger: #c83e2b;
+    --brand-danger-soft: rgba(200, 62, 43, 0.12);
+  }
+
+  html[data-theme='dark'] {
+    /* Midnight Study Desk Tokens (Warm Walnut Charcoal — Zero Cyber Neon) */
+    --bg-paper: #151412;
+    --bg-header: rgba(30, 28, 24, 0.94);
+    --bg-card: #1f1d1a;
+    --bg-inset: #2a2722;
+    --bg-hover: #2f2b26;
+    --border-card: #38332c;
+    --border-lip: #0d0c0a;
+    --dot-color: rgba(242, 237, 226, 0.065);
+
+    --text-ink: #f2ede2;
+    --text-muted: #b0a899;
+    --text-subtle: #7f786c;
+
+    --brand-primary: #e0533c;
+    --brand-primary-hover: #ec624b;
+    --brand-primary-lip: #962f1f;
+
+    --brand-indigo: #6e95d8;
+    --brand-indigo-soft: rgba(110, 149, 216, 0.15);
+
+    --brand-brass: #d99b26;
+    --brand-brass-hover: #e5a935;
+    --brand-brass-lip: #8e610f;
+
+    --brand-pine: #3ca37c;
+    --brand-pine-soft: rgba(60, 163, 124, 0.16);
+    --brand-danger: #eb6652;
+    --brand-danger-soft: rgba(235, 102, 82, 0.15);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-canvas-bg {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.desk-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-card);
+  backdrop-filter: blur(8px);
+}
+
+.desk-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 2px 0 var(--border-lip), 0 12px 24px -18px rgba(0, 0, 0, 0.25);
+}
+
+.desk-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-card);
+}
+
+.text-ink {
+  color: var(--text-ink);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-subtle {
+  color: var(--text-subtle);
+}
+
+.btn-brand {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--brand-primary-lip);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.14s ease;
+}
+.btn-brand:hover:not(:disabled) {
+  background-color: var(--brand-primary-hover);
+}
+.btn-brand:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brand-primary-lip);
+}
+
+.btn-brass {
+  background-color: var(--brand-brass);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--brand-brass-lip);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.14s ease;
+}
+.btn-brass:hover:not(:disabled) {
+  background-color: var(--brand-brass-hover);
+}
+.btn-brass:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brand-brass-lip);
+}
+
+.btn-paper {
+  background-color: var(--bg-card);
+  color: var(--text-ink);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 2px 0 var(--border-lip);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.14s ease;
+}
+.btn-paper:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+.btn-paper:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border-lip);
+}
+
+.desk-input {
+  background-color: var(--bg-card);
+  color: var(--text-ink);
+  border: 1px solid var(--border-card);
+}
+.desk-input::placeholder {
+  color: var(--text-subtle);
+}
+.desk-input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
